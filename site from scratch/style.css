@@ -1,0 +1,42 @@
+:root{
+  --bg:#f8f9fa; --panel:#ffffff; --text:#1a1a1a; --muted:#555; --accent:#3366cc
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="%23f8f9fa"/><circle cx="1" cy="1" r="0.5" fill="%23e2e3e5"/></svg>') repeat;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.container{max-width:1100px;margin:0 auto;padding:16px}
+.brand{font-weight:700;font-size:1.2em}
+.hero{padding:32px 16px;border-bottom:1px solid #ddd;background:#fff}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,40px)}
+.hero p{margin:6px 0;color:var(--muted);max-width:80ch}
+.grid{display:grid;grid-template-columns:320px 1fr;gap:16px;padding:16px}
+
+.panel{background:var(--panel);border:1px solid #ddd;border-radius:12px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.tool-list{display:flex;flex-direction:column;gap:8px}
+.tool-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:10px;border:1px solid #ccc;background:#fdfdfd}
+.tool-item:hover{background:#f7f9fc}
+.tool-name{margin:0;font-size:1em;font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;padding:8px 10px;border:1px solid #bbb;border-radius:8px;font-size:.9em}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.viewer{flex-grow:1;min-width:0;border-radius:12px;overflow:hidden;border:1px solid #ddd;background:#fff;box-shadow:inset 0 0 10px rgba(0,0,0,.03)}
+.viewer iframe{width:100%;height:85vh;border:0;display:block;background:#fff}
+.small{font-size:.92em;color:var(--muted)}
+footer{border-top:1px solid #ddd;color:#666;margin-top:16px;padding:16px;background:#fff;text-align:center}
+
+.sticky{position:sticky;top:16px;align-self:start}
+
+/* Sticky sidebar */
+.sidebar{position:sticky;top:16px;align-self:flex-start;width:300px;flex-shrink:0}
+
+/* Back to top button */
+#backTop{position:fixed;right:24px;bottom:24px;padding:10px 12px;border-radius:999px;border:1px solid #bbb;background:var(--accent);color:#fff;
+box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer;display:none;font-weight:700}
+#backTop.show{display:inline-block}
+
+/* Make viewer fill the available viewport height (reduced need to scroll) */
+.hero{padding:20px 16px;border-bottom:1px solid #ddd;background:#fff}
+.viewer{min-height:auto;height:calc(100vh - 160px);} /* approximate header+hero */
+.viewer iframe{height:calc(100vh - 160px);}

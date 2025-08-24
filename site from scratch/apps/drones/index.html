@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Drone Tone Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>🎵 Drone Tone Practice</h1>
+
+  <div class="controls">
+    <label>
+      Octave:
+      <select id="octave">
+        <option>2</option>
+        <option>3</option>
+        <option selected>4</option>
+        <option>5</option>
+        <option>6</option>
+      </select>
+    </label>
+
+    <label>
+      Waveform:
+      <select id="waveform">
+        <option selected>sine</option>
+        <option>triangle</option>
+        <option>sawtooth</option>
+        <option>square</option>
+      </select>
+    </label>
+
+    <label class="vol">
+      Volume:
+      <input type="range" id="volume" min="0" max="1" step="0.001" value="0.15" />
+    </label>
+
+    <button id="stopBtn" class="stop">Stop</button>
+  </div>
+
+  <div id="noteGrid" class="grid"></div>
+
+  <p class="hint">Reference: A4 = 440 Hz • Equal temperament • Smooth switching between notes</p>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

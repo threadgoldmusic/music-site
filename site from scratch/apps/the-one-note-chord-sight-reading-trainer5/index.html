@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Note/Chord Sight Reading Trainer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>🎶 Note/Chord Sight Reading Trainer</h1>
+
+  <div class="controls">
+    <label>
+      Tempo (BPM):
+      <input type="number" id="bpm" value="80" min="20" max="300" step="1">
+    </label>
+
+    <label>
+      Change every:
+      <select id="beatsPerChange">
+        <option value="1" selected>1 beat</option>
+        <option value="2">2 beats</option>
+        <option value="3">3 beats</option>
+        <option value="4">4 beats</option>
+      </select>
+    </label>
+
+    <label>
+      Clef:
+      <select id="clef">
+        <option value="treble" selected>Treble</option>
+        <option value="bass">Bass</option>
+        <option value="grand">Grand staff</option>
+      </select>
+    </label>
+
+    <label>
+      Key:
+      <select id="keySelect" aria-label="Key"></select>
+    </label>
+
+    <label>
+      Lowest note:
+      <select id="minNote" aria-label="Lowest note"></select>
+    </label>
+
+    <label>
+      Highest note:
+      <select id="maxNote" aria-label="Highest note"></select>
+    </label>
+
+    <label class="spread">
+      Spread:
+      <input type="range" id="spread" min="0" max="100" value="20" aria-label="Spread">
+      <span id="spreadLabel">Compact</span>
+    </label>
+
+    <label class="spread leapWrap">
+      Max leap:
+      <input type="range" id="leap" min="0" max="100" value="20" aria-label="Max leap">
+      <span id="leapLabel">Small</span>
+    </label>
+
+    <label class="notesWrap">
+      Number of Notes:
+      <input type="number" id="noteCount" value="3" min="1" max="8" aria-label="Notes per chord">
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="metronome">
+      Metronome
+    </label>
+
+    <button id="startStop">Start</button>
+  </div>
+
+  <div id="stage" class="stage">
+    <canvas id="staff" width="640" height="540" aria-label="music staff"></canvas>
+    <div id="error" class="error" role="alert" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

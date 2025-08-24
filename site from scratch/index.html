@@ -1,0 +1,154 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Luke Threadgold • Music Practice & Resources</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container brand">Luke Threadgold • Music</div>
+  </header>
+
+  
+  <section class="hero">
+    <div class="container">
+      <h1>Practice & Resource Hub for Musicians and Students</h1>
+      <p>This site is here to help musicians and music students practise, learn, and enjoy making music. You’ll find hand-picked resources, structured exercises, and interactive tools to support your daily practice—from technique and theory to ear training, rhythm, and reading. Where it helps, we’ve added browser-based HTML/JavaScript widgets so you can play along, see concepts come to life, and get instant feedback.</p>
+      <p class="small">Created by <strong>Luke Threadgold</strong> — musician and music teacher. I like to keep things clear, practical, and fun, with focused materials and play-along practice. The goal is simple: less time searching, more time making music!</p>
+      <p class="small">This website is currently in its beta stage, so things may change as we add new features and fine-tune everything. Your feedback is always welcome — drop me a line at <a href="mailto:threadgold.music@gmail.com">threadgold.music@gmail.com</a></p>
+    </div>
+  </section>
+
+
+  <main class="container">
+    <div class="grid">
+      <aside class="panel sticky">
+        <h2 style="margin:0 0 8px">Practice Tools</h2>
+        <div class="tool-list">
+          <div class="tool-item">
+            <div>
+              <h3 class="tool-name">Practice Drones</h3>
+              <div class="small">Open and use directly in your browser.</div>
+            </div>
+            <div class="btns">
+              <a class="btn primary" href="apps/drones/index.html" data-open="apps/drones/index.html">Open</a>
+              <a class="btn" href="apps/drones/index.html" target="_blank" rel="noopener">New tab</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div>
+              <h3 class="tool-name">Sight Reading Trainer</h3>
+              <div class="small">Open and use directly in your browser.</div>
+            </div>
+            <div class="btns">
+              <a class="btn primary" href="apps/the-one-note-chord-sight-reading-trainer5/index.html" data-open="apps/the-one-note-chord-sight-reading-trainer5/index.html">Open</a>
+              <a class="btn" href="apps/the-one-note-chord-sight-reading-trainer5/index.html" target="_blank" rel="noopener">New tab</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div>
+              <h3 class="tool-name">Chord Trainer</h3>
+              <div class="small">Open and use directly in your browser.</div>
+            </div>
+            <div class="btns">
+              <a class="btn primary" href="apps/chord-trainer/index.html" data-open="apps/chord-trainer/index.html">Open</a>
+              <a class="btn" href="apps/chord-trainer/index.html" target="_blank" rel="noopener">New tab</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div>
+              <h3 class="tool-name">Interval Trainer</h3>
+              <div class="small">Open and use directly in your browser.</div>
+            </div>
+            <div class="btns">
+              <a class="btn primary" href="apps/intervals/index.html" data-open="apps/intervals/index.html">Open</a>
+              <a class="btn" href="apps/intervals/index.html" target="_blank" rel="noopener">New tab</a>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div>
+              <h3 class="tool-name">Music Terminology Knowledge Organiser</h3>
+              <div class="small">Open and use directly in your browser.</div>
+            </div>
+            <div class="btns">
+              <a class="btn primary" href="apps/music-organiser-clean-fixed/index.html" data-open="apps/music-organiser-clean-fixed/index.html">Open</a>
+              <a class="btn" href="apps/music-organiser-clean-fixed/index.html" target="_blank" rel="noopener">New tab</a>
+            </div>
+          </div>
+        </div>
+        <p class="small" style="margin-top:10px">Tip: Click <em>Open</em> to load a tool here on the page, or <em>New tab</em> if you prefer it full-screen.</p>
+      </aside>
+
+      <section class="panel viewer" aria-label="Tool viewer">
+        <iframe id="toolFrame" title="Practice Tool Viewer" src=""></iframe>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container small">
+    © 2025 Luke Threadgold. Educational use encouraged — please credit when sharing.
+  
+  <button id="backTop" aria-label="Back to top" title="Back to top">↑</button>
+  </footer>
+
+
+  <script>
+  // Load tools into iframe when clicking "Open"
+  document.addEventListener('click', function(e) {
+    const a = e.target.closest('a[data-open]');
+    if (!a) return;
+    e.preventDefault();
+    const href = a.getAttribute('data-open');
+    const frame = document.getElementById('toolFrame');
+    if (frame) {
+      frame.src = href;
+      // Ensure the viewer is visible and large; scroll to it smoothly
+      document.querySelector('.viewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, false);
+
+  // Auto-resize iframe to fit content (same-origin); keep a minimum close to viewport
+  (function(){
+    const frame = document.getElementById('toolFrame');
+    if(!frame) return;
+    function resizeFrame(){
+      try {
+        const doc = frame.contentDocument || frame.contentWindow.document;
+        if (!doc) return;
+        const h1 = doc.body ? doc.body.scrollHeight : 0;
+        const h2 = doc.documentElement ? doc.documentElement.scrollHeight : 0;
+        const contentHeight = Math.max(h1, h2);
+        const minHeight = Math.max(window.innerHeight - 160, 600);
+        frame.style.height = Math.max(contentHeight, minHeight) + 'px';
+      } catch(err){
+        // Cross-origin or other error; fall back to viewport-based height
+        const minHeight = Math.max(window.innerHeight - 160, 600);
+        frame.style.height = minHeight + 'px';
+      }
+    }
+    function onLoad(){ resizeFrame(); setTimeout(resizeFrame, 200); setTimeout(resizeFrame, 800); }
+    frame.addEventListener('load', onLoad);
+    window.addEventListener('resize', resizeFrame);
+  })();
+
+  // Back to top button behavior
+  (function(){
+    const btn = document.getElementById('backTop');
+    if(!btn) return;
+    window.addEventListener('scroll', function(){
+      if (window.scrollY > 300) btn.classList.add('show');
+      else btn.classList.remove('show');
+    });
+    btn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
+<button id="backToTop" class="btn" style="position:fixed;bottom:20px;right:20px;display:none;z-index:999;background:#3366cc;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;">↑ Top</button>
+
+</body>
+</html>
